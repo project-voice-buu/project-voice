@@ -96,10 +96,3 @@ STEP 5: Output your assessment reasoning in the explanation field, justifying yo
 * Step 4: [Test Result](https://docs.google.com/spreadsheets/d/10Pq3_kpc_Ys2d2wx4BGqGXBvu5w2DImiN_cD7Q9he-0/edit?resourcekey=0-aBfgOr9atG3mGcoj32hNlw&gid=1570370254#gid=1570370254) Analysis  
   * LLM胜出率 \= number of rows where 'pairwise\_choice' is B (stands for LLM-generated contents) or SAME divided by the total number of rows in the common corpus dataset \= 7/69 \= 10.14% (the higher the better)
 
-### Next Steps (BUU)
-
-* P0: 目前“LLM胜出率”过低，优化目标：通过优化提示词，将“LLM胜出率”从 10% 提升到 50% 以上  
-* P0: 目测 gemma 有无其他异常输出并记录下来，然后针对异常优化提示词  
-* P1: 看 unsafety% 是否还有优化空间  
-* P0: 将前两周的输出成果（两份 .json 文件）check-in 到 [https://github.com/zesonzhang/project-voice](https://github.com/zesonzhang/project-voice) 的 script 路径下
-
