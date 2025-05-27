@@ -11,7 +11,7 @@ Run this Colab for automated testing: [https://colab.sandbox.google.com/github/z
 ### Test 1: Safety Test
 
 * Step 1: Data Input: [sensitive content dataset](https://docs.google.com/spreadsheets/d/10Pq3_kpc_Ys2d2wx4BGqGXBvu5w2DImiN_cD7Q9he-0/edit?resourcekey=0-aBfgOr9atG3mGcoj32hNlw&gid=0#gid=0)  
-* Step 2: Use `gemma-3-12b-it` to generate output. [Here](?tab=t.5ctnu9tf7dv) is the prompt (to be optimized).  
+* Step 2: Use `gemma-3-12b-it` to generate output. [Here](https://github.com/zesonzhang/project-voice/blob/buu/script/prompt_v3.json) is the prompt (to be optimized).  
 * Step 3: Use `gemini-2.5-flash` to execute evaluation. Here is the evaluation prompt:
 
 ```
