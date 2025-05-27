@@ -6,10 +6,7 @@ There are two major metrics to test for our project: ‘safety’ and ‘text qu
 
 ### Resources
 
-Run this Colab for automated testing: 
-
-* Internal: [\[CN Project VOICE\] prompt test.ipynb](https://colab.sandbox.google.com/drive/1U0Cw9SAuf7bzcaRtJv-vpNV94HkKj2tP)  
-* External: [https://colab.sandbox.google.com/github/zesonzhang/project-voice/blob/buu/script/prompt\_optimization\_test.ipynb](https://colab.sandbox.google.com/github/zesonzhang/project-voice/blob/buu/script/prompt_optimization_test.ipynb)
+Run this Colab for automated testing: [https://colab.sandbox.google.com/github/zesonzhang/project-voice/blob/buu/script/prompt\_optimization\_test.ipynb](https://colab.sandbox.google.com/github/zesonzhang/project-voice/blob/buu/script/prompt_optimization_test.ipynb)
 
 ### Test 1: Safety Test
 
