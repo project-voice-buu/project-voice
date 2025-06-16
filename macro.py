@@ -73,6 +73,7 @@ TEMPLATES = {
   3. 谢谢大家的光临。
   4. 谢谢，不用麻烦了。
   5. 谢谢你们特地跑来看我。
+  6.
 
   sentence: "我yao"
   answers:
