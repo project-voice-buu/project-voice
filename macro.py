@@ -80,6 +80,7 @@ TEMPLATES = {
   2. 我要上厕所。
   3. 我要休息。
   4. 我要吃东西。
+  5.我药给我拿过来，到时间该吃药了。
 
   sentence: "lunyi"
   answers:
