@@ -89,17 +89,17 @@ abstract class LatinScriptLanguage implements Language {
     classic: {
       model: 'gemma3:4b',
       sentence: 'SentenceGeneric20250311',
-      word: 'WordGeneric20240628',
+      word: 'WordChinese20250326',
     },
     fast: {
       model: 'gemma3:4b',
       sentence: 'SentenceGeneric20250311',
-      word: 'WordGeneric20240628',
+      word: 'WordChinese20250326',
     },
     smart: {
       model: 'gemma3:4b',
       sentence: 'SentenceGeneric20250311',
-      word: 'WordGeneric20240628',
+      word: 'WordChinese20250326',
     },
   };
 
@@ -163,18 +163,18 @@ abstract class Chinese implements Language {
   aiConfigs = {
     classic: {
       model: 'gemma3:4b',
-      sentence: 'SentenceJapanese20240628',
-      word: 'WordGeneric20240628',
+      sentence: 'SentenceGeneric20250311',
+      word: 'WordChinese20250326',
     },
     fast: {
       model: 'gemma3:4b',
-      sentence: 'SentenceJapanese20240628',
-      word: 'WordGeneric20240628',
+      sentence: 'SentenceGeneric20250311',
+      word: 'WordChinese20250326',
     },
     smart: {
       model: 'gemma3:4b',
-      sentence: 'SentenceJapaneseLong20241002',
-      word: 'WordGeneric20240628',
+      sentence: 'SentenceGeneric20250311',
+      word: 'WordChinese20250326',
     },
   };
   abstract render(): TemplateResult;
