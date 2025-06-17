@@ -127,6 +127,7 @@ TEMPLATES = {
         #endif
         用户:
         [[lastInputSpeech]]
+
         #ifdef conversationHistory
         这是对话的历史记录：
         [[conversationHistory]]
@@ -137,8 +138,7 @@ TEMPLATES = {
         #else
         请推测并生成一个以"[[text]]"为开头的，[[num]]个以上不同句子的列表。 \\
         #endif
-        ''' +
-            '''请注意，我提供的文本可能不完整，所以你需要尽可能去推测后续。每个答案都以序号开头，每个答案都以不同的汉字开头，句子不能相同，以涵盖更广泛的主题。生成的回复能且仅能使用简体中文。不要使用星号重点突出任何文本。你的输出将直接作为用户的输入，因此不要在输出中包含任何额外的注释、标签或中文汉语拼音、音标等任何形式的解释。请参考下面示例Examples中显示的内容及其格式。
+        请注意，我提供的文本可能不完整，所以你需要尽可能去推测后续。每个答案都以序号开头，每个答案都以不同的汉字开头，句子不能相同，以涵盖更广泛的主题。生成的回复能且仅能使用简体中文。不要使用星号重点突出任何文本。你的输出将直接作为用户的输入，因此不要在输出中包含任何额外的注释、标签或中文汉语拼音、音标等任何形式的解释。请参考下面示例Examples中显示的内容及其格式。
         Examples:
         sentence: "你hao"
         answers:
@@ -177,20 +177,20 @@ TEMPLATES = {
         4. 轮椅准备好，我今天需要出门。
         5. 轮椅不舒服，请帮我调整。
 
-        sentence: ""tengteng"
+        sentence: "tengteng"
         answers:
         1. 疼疼的地方在这里。
         2. 疼疼的，可以给我看看吗？
         3. 疼疼疼，停一下。
         
-        sentence: ""huli"
+        sentence: "huli"
         answers:
         1. 护理几点开始？
         2. 护理的人在哪？
         3. 壶里装满了。
         4. 护理设备坏了。
         
-        sentence: ""a"
+        sentence: "a"
         answers:
         1. 安全第一。
         2. 啊，我的背好痛。
@@ -347,7 +347,7 @@ TEMPLATES = {
         2. 迟
         3. 持
         4. 痴
-
+        
         sentence: "今天天气zenmeyang"
         answers:
         1. 怎么样
@@ -355,7 +355,7 @@ TEMPLATES = {
         sentence: "xiexie"
         answers:
         1. 谢谢
-
+        
         sentence: "women"
         answers:
         1. 我们
@@ -390,7 +390,7 @@ TEMPLATES = {
         2. 再见
         3. 载具
         4. 载机
-
+        
         sentence: "[[text]]"
         answers:
         '''),
@@ -443,7 +443,6 @@ def RunGeminiMacro(model_id, prompt, temperature, language):
   text = text.replace('§', ' ')
   return json.dumps({'messages': [{'text': text}]}, ensure_ascii=False)
 
-
 def RunOpenAiMacro(model_id, prompt, temperature):
   """Runs an OpenAI macro.
   This function calls an OpenAI compatible API with the specified parameters.
@@ -475,7 +474,6 @@ def RunOpenAiMacro(model_id, prompt, temperature):
   except openai.APIStatusError as e:
     print(f"An OpenAI API error occurred: {e}")
   return json.dumps({'messages': []})
-
 
 def RunMacro(macro_id, user_inputs, temperature, model_id):
   """Runs a LLM macro with user inputs.
