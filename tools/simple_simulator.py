@@ -24,9 +24,9 @@ import sys
 
 import macro
 
-SENTENCE_MACRO_ID = 'SentenceEnglish20240703'
-WORD_MACRO_ID = 'WordGeneric20240628'
-MODEL_ID = 'gemini-1.5-flash-002'
+SENTENCE_MACRO_ID = 'SentenceMandarin20250618'
+WORD_MACRO_ID = 'WordMandarin20250618'
+MODEL_ID = 'gemini-2.5-flash-preview-05-20'
 
 NUM_SENTENCE_SUGGESTIONS = 2
 

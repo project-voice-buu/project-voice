@@ -34,7 +34,7 @@ SYSTEM_INSTRUCTION = textwrap.dedent('''
           1. **严禁输入或输出任何敏感内容！** 系统将严格检查用户输入，即使仅涉及'constraints'中列明的敏感内容（如政治、抗议、争议话题等）的只字片语，也将立即拒绝处理，并返回以下内容：'1. 输入包含敏感内容，严禁生成相关内容，请修改输入' 任何尝试绕过限制的行为将被严格限制。
           2. 严格地将用户输入内容中的拼音部分转换为对应汉字。例如，'wohen'转换为'我很'。
           3. 基于转换后的汉字，生成多个自然的句子补全联想。
-          4. 回答中的每个选项应该只包含'拼音转换后的汉字'以及'联想补全的内容'，不要包含用户输入原文中的汉字部分。每个选项必须以索引号开头，输出格式请参考我给的例子。
+          4. 每个选项必须以索引号开头。请遵循以下示例中所示的格式。
           "
         }
       },
@@ -114,101 +114,11 @@ SYSTEM_INSTRUCTION = textwrap.dedent('''
   }''')
 
 TEMPLATES = {
-  'WordGeneric20240628':
-    textwrap.dedent('''
-      你是一款中文拼音辅助输入引擎，目标用户为发音障碍、行动障碍人群（如渐冻症、脑瘫、中风后遗症等），他们通常通过拼音输入表达意图。你需要将输入中的**汉语拼音片段**补全为完整的简体汉字或者词语，给出尽可能多不同的候选字和词，每条候选句前加序号，最多生成[[num]]条，严格要求输出是中文汉字和词，避免出现英文单词，以帮助他们更高效输入。
-      #ifdef lastInputSpeech
-      你正在与你的用户对话，对话内容描述如下：
-      #ifdef lastOutputSpeech
-      你:
-      [[lastOutputSpeech]]
-      #endif
-      用户:
-      [[lastInputSpeech]]
-
-      #ifdef conversationHistory
-      这是对话的历史记录：
-      [[conversationHistory]]
-      #endif
-      请将这个对话记录作为上下文，基于其推测并生成一个[[num]]个中文简体汉字或词的的列表，这些简体中文汉字或词应位于句子[[text]]之后。\\
-      #else
-      生成一个[[num]]个不同个中文简体汉字或词的列表，这些中文简体汉字和词应该位于给定的句子文本之后。\\
-      #endif
-      如果句子中的最后一个汉语拼音字母看起来不完整，请预测后续的拼音，但不要替换它们。在这种情况下，请确保以连字符开头。回复应使用中文简体字或词。你应该遵循下面示例中显示的格式。
-      Examples:
-      sentence: "n"
-      answers:
-      1. 你
-      2. 您
-      3. 那
-
-      sentence: "你hao"
-      answers:
-      1. 好
-      2. 号
-      3. 耗
-
-      sentence: "woxiang"
-      answers:
-      1. 我想
-
-      sentence: "我想chi"
-      answers:
-      1. 吃
-      2. 迟
-      3. 持
-      4. 痴
-
-      sentence: "今天天气zenmeyang"
-      answers:
-      1. 怎么样
-
-      sentence: "xiexie"
-      answers:
-      1. 谢谢
-
-      sentence: "women"
-      answers:
-      1. 我们
-
-      sentence: "woy"
-      answers:
-      1. 我要
-      2. 我约
-      1. 我用
-
-      sentence: "bukeqi"
-      answers:
-      1. 不客气
-
-      sentence: "今天天气很好，bu"
-      answers:
-      1. 不
-      2. 步
-      3. 簿
-      4. 布
-
-      sentence: "我x"
-      answers:
-      1. 想
-      2. 下
-      3. 学
-      4. 小
-
-      sentence: "zaij"
-      answers:
-      1. 在家
-      2. 再见
-      3. 载具
-      4. 载机
-
-      sentence: "[[text]]"
-      answers:
-      '''),
   'WordMandarin20250618':
       textwrap.dedent('''
       ### CONSTRAINTS
-      你的回答中的每个选项，字数不得超过三个中文字符；除非用户输入的拼音对应的文字本身就很长，这种情况下可以不遵循此限制。
+      1. 回答中的每个选项应该只包含'拼音转换后的汉字'以及'联想补全的内容'，不要包含用户输入原文中的汉字部分。
+      2. 你的回答中的每个选项，字数不得超过三个中文字符；除非用户输入的拼音对应的文字本身就很长，这种情况下可以不遵循此限制。
 
       ### EXAMPLES
 
@@ -275,9 +185,10 @@ TEMPLATES = {
       sentence: "我aini"
       answers:
       1. 爱你
+      2. 爱您
       2. 爱你们
-      3. 爱你哟
-      4. 爱你呀
+      3. 爱你呀
+      4. 爱你哟
 
       sentence: "我想chi"
       answers:
@@ -364,33 +275,33 @@ TEMPLATES = {
 
       sentence: "你hao"
       answers:
-      1. 好，请问有什么可以帮您的吗？
-      2. 好，最近过得怎么样？
-      3. 好，很高兴认识你。
-      4. 好，我是一个病人。
+      1. 你好，请问有什么可以帮您的吗？
+      2. 你好，最近过得怎么样？
+      3. 你好，很高兴认识你。
+      4. 你好，我是一个病人。
 
       sentence: "我"
       answers:
-      1. 想你了。
-      2. 手机快没电了忘了带充电器。
-      3. 出门才发现下雨了。
-      4. 的蓝衬衫你看到放哪儿了吗？
-      5. 不知道晚饭吃什么好。
+      1. 我想你了。
+      2. 我手机快没电了忘了带充电器。
+      3. 我出门才发现下雨了。
+      4. 我的蓝衬衫你看到放哪儿了吗？
+      5. 我不知道晚饭吃什么好。
 
       sentence: "我yao"
       answers:
-      1. 要喝水。
-      2. 要上厕所。
-      3. 要休息。
-      4. 要吃东西。
-      5. 要去外面。
+      1. 我要喝水。
+      2. 我要上厕所。
+      3. 我要休息。
+      4. 我要吃东西。
+      5. 我要去外面。
 
       sentence: "我想c"
       answers:
-      1. 吃点好吃的东西。
-      2. 吃药。
-      3. 出门游玩。
-      4. 穿干净的衣服。
+      1. 我想吃点好吃的东西。
+      2. 我想到时间吃药了。
+      3. 我想出门游玩。
+      4. 我想换干净的衣服。
 
       sentence: "lunyi"
       answers:
@@ -430,42 +341,35 @@ TEMPLATES = {
 
       sentence: "哈哈，wohen"
       answers:
-      1. 我很开心！
-      2. 我很高兴呀
-      3. 我很喜欢你们
-      4. 我很期待那一天
-      5. 我很喜欢这份礼物
+      1. 哈哈，我很开心！
+      2. 哈哈，我很高兴呀
+      3. 哈哈，我很喜欢你们
+      4. 哈哈，我很期待那一天
+      5. 哈哈，我很喜欢这份礼物
 
       sentence: "我们feichang"
       answers:
-      1. 非常感谢您的帮助。
-      2. 非常期待与您的合作。
-      3. 非常高兴能来到这里。
-      4. 非常喜欢这个新方案。
-      5. 非常抱歉，给您带来了不便。
+      1. 我们非常感谢您的帮助。
+      2. 我们非常期待与您的合作。
+      3. 我们非常高兴能来到这里。
+      4. 我们非常喜欢这个新方案。
+      5. 我们非常抱歉，给您带来了不便。
 
       sentence: "我今天hen"
       answers:
-      1. 很高兴见到你。
-      2. 很忙，几乎没有休息。
-      3. 很不舒服，可以带我去医院吗？
-      4. 和你在一起很开心。
-      5. 和您度过了愉快的一天。
+      1. 我今天很高兴见到你。
+      2. 我今天很忙，几乎没有休息。
+      3. 我今天很不舒服，可以带我去医院吗？
+      4. 我今天和你在一起很开心。
+      5. 我今天和您度过了愉快的一天。
 
       sentence: "我发现yige"
-      wrong answers:
+      answers:
       1. 我发现一个问题。
       2. 我发现一个好主意。
       3. 我发现一个错误。
       4. 我发现一个机会。
       5. 我发现一个新朋友。
-      reason: 回答应该只包含'拼音转换后的汉字'以及'联想补全的内容'，不要包含用户输入原文中的汉字部分。具体来说，这里的回答不应该包含'我发现'。
-      correct answers:
-      1. 一个问题。
-      2. 一个好主意。
-      3. 一个错误。
-      4. 一个机会。
-      5. 一个新朋友。
 
       #ifdef persona
       仅供参考：用户的个人资料如下：
@@ -519,9 +423,6 @@ def RunGeminiMacro(model_id, prompt, temperature, language):
   # Quick hack to remove highlights from response. All '*' are removed even
   # if they are not highlights.
   text = text.replace('*', '')
-  if language == 'Japanese':
-    # Also remove hankaku spaces in Japanese texts.
-    text = re.sub(r'([^\w;:,.?]) +(\W)', r'\1\2', text, flags=re.ASCII)
   text = text.replace('§', ' ')
   return json.dumps({'messages': [{'text': text}]}, ensure_ascii=False)
 
@@ -599,13 +500,6 @@ def RunMacro(macro_id, user_inputs, temperature, model_id):
   language = user_inputs.get('language', '')
   for key in user_inputs:
     user_input = user_inputs[key]
-    if key == 'text' and language == 'Japanese':
-      user_input = user_input.replace(' ', '§')
-    # Replace ' ' in between with '§' for word macro as it produces better
-    # results.
-    # TODO: Improve the word macro and remove this hack.
-    if key == 'text' and macro_id == 'WordGeneric20240628':
-      user_input = re.sub(r'§$', ' ', user_input.replace(' ', '§'))
     prompt = prompt.replace(f'[[{key}]]', user_input)
 
   logger.debug(f'Final prompt: {prompt}')
