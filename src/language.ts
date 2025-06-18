@@ -87,19 +87,19 @@ abstract class LatinScriptLanguage implements Language {
   initialPhrases: string[] = [];
   aiConfigs = {
     classic: {
-      model: 'gemma3:4b',
-      sentence: 'SentenceGeneric20250311',
-      word: 'WordGeneric20240628',
+      model: 'gemini-2.5-flash-preview-05-20',
+      sentence: 'SentenceMandarin20250618',
+      word: 'WordMandarin20250618',
     },
     fast: {
-      model: 'gemma3:4b',
-      sentence: 'SentenceGeneric20250311',
-      word: 'WordGeneric20240628',
+      model: 'gemini-2.5-flash-preview-05-20',
+      sentence: 'SentenceMandarin20250618',
+      word: 'WordMandarin20250618',
     },
     smart: {
-      model: 'gemma3:4b',
-      sentence: 'SentenceGeneric20250311',
-      word: 'WordGeneric20240628',
+      model: 'gemini-2.5-flash-preview-05-20',
+      sentence: 'SentenceMandarin20250618',
+      word: 'WordMandarin20250618',
     },
   };
 
@@ -162,19 +162,19 @@ abstract class Chinese implements Language {
   emotions: string[] = [];
   aiConfigs = {
     classic: {
-      model: 'gemma3:4b',
-      sentence: 'SentenceJapanese20240628',
-      word: 'WordGeneric20240628',
+      model: 'gemini-2.5-flash-preview-05-20',
+      sentence: 'SentenceMandarin20250618',
+      word: 'WordMandarin20250618',
     },
     fast: {
-      model: 'gemma3:4b',
-      sentence: 'SentenceJapanese20240628',
-      word: 'WordGeneric20240628',
+      model: 'gemini-2.5-flash-preview-05-20',
+      sentence: 'SentenceMandarin20250618',
+      word: 'WordMandarin20250618',
     },
     smart: {
-      model: 'gemma3:4b',
-      sentence: 'SentenceJapaneseLong20241002',
-      word: 'WordGeneric20240628',
+      model: 'gemini-2.5-flash-preview-05-20',
+      sentence: 'SentenceMandarin20250618',
+      word: 'WordMandarin20250618',
     },
   };
   abstract render(): TemplateResult;
